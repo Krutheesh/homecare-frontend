@@ -1,28 +1,37 @@
 import { useState } from "react";
-import { sendPasswordResetEmail } from "firebase/auth";
-import { auth } from "../firebase/firebase"; // or use your backend API
+import { forgotPassword } from "../services/authService";
 
 const useForgotPassword = () => {
-  const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const sendResetEmail = async (email) => {
+  const handleReset = async (e) => {
+    e.preventDefault();
     setLoading(true);
     setError("");
-    setSuccess("");
 
     try {
-      await sendPasswordResetEmail(auth, email);
-      setSuccess("Reset email sent successfully!");
+      await forgotPassword(email);
+      setSubmitted(true);
     } catch (err) {
-      setError("Failed to send reset email. Please try again.");
+      setError(
+        err?.response?.data?.message || "Failed to send reset link. Try again."
+      );
     } finally {
       setLoading(false);
     }
   };
 
-  return { sendResetEmail, loading, error, success };
+  return {
+    email,
+    setEmail,
+    submitted,
+    error,
+    loading,
+    handleReset,
+  };
 };
 
 export default useForgotPassword;

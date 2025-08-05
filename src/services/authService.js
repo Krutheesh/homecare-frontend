@@ -46,3 +46,9 @@ export const fetchAllEmployees = async () => {
   const response = await api.get("/employee/get-all-employees");
   return response.data.data; // Assuming employees are returned inside `data`
 };
+
+
+export const forgotPassword = async (email) => {
+  const response = await api.post("/employee/forgot-password", { email });
+  return response.data; // You can customize this if your API responds differently
+};

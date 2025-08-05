@@ -1,29 +1,17 @@
-import { useState } from "react";
+
 import { ShipWheelIcon } from "lucide-react";
 import { Link } from "react-router-dom";
+import useForgotPassword from "../hooks/useForgotPassword";
 
 const ForgotPassword = () => {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  const handleReset = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
-    try {
-      // Call your API here, example:
-      // await axios.post('/api/reset-password', { email });
-      await new Promise((res) => setTimeout(res, 1500)); // Fake delay
-
-      setSubmitted(true);
-    } catch (err) {
-      setError("Failed to send reset link. Try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
+  const {
+    email,
+    setEmail,
+    submitted,
+    error,
+    loading,
+    handleReset,
+  } = useForgotPassword();
 
   return (
     <div
@@ -50,7 +38,9 @@ const ForgotPassword = () => {
         <form onSubmit={handleReset}>
           <div className="space-y-4">
             <div>
-              <h2 className="text-xl font-semibold text-center">Forgot Password</h2>
+              <h2 className="text-xl font-semibold text-center">
+                Forgot Password
+              </h2>
               <p className="text-sm opacity-70 text-center">
                 Enter your email and we'll send you a link to reset your password.
               </p>
