@@ -15,6 +15,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 import useFetchAllPatients from "../hooks/useFetchAllPatients";
+import Report from "../components/Report";
 
 const AllPatients = () => {
   useFetchAllPatients();
@@ -83,6 +84,13 @@ const AllPatients = () => {
                         {new Date(patient.createdAt).toLocaleDateString()}
                       </p>
                     </div>
+                    <div> 
+                      
+                     
+                     <Report patientId={patient._id} />
+
+
+                    </div>
 
                     {/* Visit Info */}
                     {Array.isArray(patient.visits) && patient.visits.length > 0 && (
@@ -139,3 +147,7 @@ const AllPatients = () => {
 };
 
 export default AllPatients;
+
+
+
+   

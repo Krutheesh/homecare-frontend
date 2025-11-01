@@ -3,6 +3,7 @@ import api from "./api"; // importing your configured axios instance
 
 export const createVisitWithPatient = async (data) => {
   const response = await api.post("/visit/create", data);
+  console.log("Response from createVisitWithPatient:", response);
   return response.data;
 };
 

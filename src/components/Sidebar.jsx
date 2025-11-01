@@ -26,15 +26,15 @@ const Sidebar = () => {
 
       {/* Nav links */}
       <nav className="flex-1 px-6 py-4 space-y-1">
-        <Link to="/dashboard" className="btn btn-ghost justify-start w-full gap-3 px-3 normal-case">
+        {/* <Link to="/dashboard" className="btn btn-ghost justify-start w-full gap-3 px-3 normal-case">
           <LayoutDashboardIcon className="size-5 text-base-content opacity-70" />
           <span>Dashboard</span>
-        </Link>
+        </Link> */}
 
-        <Link to="/dashboard/add-customer" className="btn btn-ghost justify-start w-full gap-3 px-3 normal-case">
+        {/* <Link to="/dashboard/add-customer" className="btn btn-ghost justify-start w-full gap-3 px-3 normal-case">
           <UserPlusIcon className="size-5 text-base-content opacity-70" />
           <span>Add Customer</span>
-        </Link>
+        </Link> */}
 
 
         <Link to="/dashboard/add-new-patient" className="btn btn-ghost justify-start w-full gap-3 px-3 normal-case">
@@ -57,10 +57,10 @@ const Sidebar = () => {
           <span>All Employees</span>
         </Link>
 
-        <Link to="/dashboard/all-customers" className="btn btn-ghost justify-start w-full gap-3 px-3 normal-case">
+        {/* <Link to="/dashboard/all-customers" className="btn btn-ghost justify-start w-full gap-3 px-3 normal-case">
           <UsersIcon className="size-5 text-base-content opacity-70" />
           <span>All Customers</span>
-        </Link>
+        </Link> */}
 
         <Link to="/dashboard/add-employee" className="btn btn-ghost justify-start w-full gap-3 px-3 normal-case">
           <UserRoundPlus className="size-5 text-base-content opacity-70" />

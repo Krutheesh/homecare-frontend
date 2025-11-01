@@ -83,7 +83,7 @@ const AddNewPatientVisit = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const { firstName, lastName, email, phone, address, location, date, time, visitType, visitCode } = formData;
+    const { firstName, lastName, email, phone, address, date, time, visitType, visitCode } = formData;
     const signature = sigCanvasRef.current?.toDataURL();
 
     if (
@@ -92,7 +92,7 @@ const AddNewPatientVisit = () => {
       !email ||
       !phone ||
       !address ||
-      !location ||
+      
       !date ||
       !time ||
       !visitType ||
@@ -127,7 +127,7 @@ const AddNewPatientVisit = () => {
         address,
         date,
         time,
-        location,
+       
         visitType,
         visitCode,
         patientSignature: cloudinaryData.secure_url,
@@ -140,7 +140,7 @@ const AddNewPatientVisit = () => {
           email: "",
           phone: "",
           address: "",
-          location: "",
+         
           date: "",
           time: "",
           visitType: "",
@@ -217,10 +217,12 @@ const AddNewPatientVisit = () => {
           required
         >
           <option value="">Select Visit Type</option>
-          <option value="SOC">SOC</option>
+          <option value="SOC">ROC</option>
           <option value="Eval">Eval</option>
           <option value="FU">FU</option>
-          <option value="DC">DC</option>
+          <option value="DC">D/C</option>
+          <option value="DC">R/C</option>
+          <option value="DC">IV</option>
         </select>
 
         <select
